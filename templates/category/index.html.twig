@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+Catégorie : {{ category.name }}
+{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Catégorie : {{ category.name }}</h1>
+
+{% if articles|length > 0 %}
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+        {% for article in articles %}
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+
+                    <img 
+                        src="{{ article.image }}" 
+                        class="card-img-top"
+                        style="height:220px; object-fit:cover;"
+                        alt="{{ article.name }}"
+                    >
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ article.name }}</h5>
+                        <p class="card-text text-muted">
+                            {{ article.price }} €
+                        </p>
+
+                        <a 
+                            href="{{ path('article_show', {'id': article.id}) }}" 
+                            class="btn btn-primary"
+                        >
+                            Voir le détail
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        {% endfor %}
+
+    </div>
+{% else %}
+    <div class="alert alert-warning">
+        Aucun article dans cette catégorie.
+    </div>
+{% endif %}
+
+<a href="{{ path('category_index') }}" class="btn btn-secondary mt-4">
+    ← Retour aux catégories
+</a>
+{% endblock %}
